@@ -2,10 +2,14 @@
 
 import { motion } from "framer-motion";
 import { Instagram, Mail } from "lucide-react";
+import { useEffect, useState } from "react";
 import { ContactEmail } from "@/components/contact-email";
 import { CONTACT_EMAIL, INSTAGRAM_URL } from "@/lib/links";
 
 export function Footer() {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+
   return (
     <footer className="bg-black text-white py-20">
       <div className="max-w-7xl mx-auto px-6">
@@ -48,7 +52,13 @@ export function Footer() {
           </motion.div>
         </div>
         <div className="text-center text-gray-500 mt-16">
-          <p>&copy; {new Date().getFullYear()} Quetzal Computers. Todos los derechos reservados.</p>
+          <p>
+            &copy;{" "}
+            <span key={String(mounted)} suppressHydrationWarning>
+              {new Date().getFullYear()}
+            </span>{" "}
+            Quetzal Computers. Todos los derechos reservados.
+          </p>
         </div>
       </div>
     </footer>

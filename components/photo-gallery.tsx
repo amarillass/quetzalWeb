@@ -86,7 +86,9 @@ export function PhotoGallery({ className = "" }: { className?: string }) {
     const onScroll = () => {
       if (Math.abs(el.scrollLeft - expected) <= 2) return;
       pauseForAWhile();
-      scrollTo(el.scrollLeft);
+      const x = el.scrollLeft;
+      if (Math.abs(wrap(x) - x) > 1) scrollTo(x);
+      else pos = expected = x;
     };
 
     const onTouchStart = () => {

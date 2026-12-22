@@ -7,7 +7,7 @@ import { DONATION_FORM_URL } from "@/lib/links";
 
 export function MissionSection() {
   return (
-    <section id="mision" className="bg-gray-50 py-20">
+    <section id="mision" className="bg-gray-50 py-20 scroll-mt-4">
       <div className="max-w-7xl mx-auto px-6 grid lg:grid-cols-2 gap-16 items-center">
         <motion.div
           initial={{ opacity: 0, x: -50 }}

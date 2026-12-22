@@ -12,15 +12,17 @@ function useCountUp(end: number, duration: number = 2) {
   useEffect(() => {
     if (isInView) {
       let startTime: number;
+      let frame = 0;
       const animate = (timestamp: number) => {
         if (!startTime) startTime = timestamp;
         const progress = Math.min((timestamp - startTime) / (duration * 1000), 1);
         setCount(Math.floor(progress * end));
         if (progress < 1) {
-          requestAnimationFrame(animate);
+          frame = requestAnimationFrame(animate);
         }
       };
-      requestAnimationFrame(animate);
+      frame = requestAnimationFrame(animate);
+      return () => cancelAnimationFrame(frame);
     }
   }, [isInView, end, duration]);
 
@@ -44,7 +46,7 @@ function StatCard({ icon: Icon, value, label }: {
       </div>
       <div className="text-4xl md:text-5xl font-bold font-heading text-light mb-2">
         {value.includes('+') && '+'}
-        {count.toLocaleString()}
+        {count.toLocaleString("es-MX")}
         {value.includes('MXN') && ' MXN'}
       </div>
       <p className="text-light/80">{label}</p>

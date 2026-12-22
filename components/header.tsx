@@ -67,12 +67,17 @@ export function Header() {
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    const onPointerDown = (e: PointerEvent) => {
+      if (!barRef.current?.contains(e.target as Node)) setMenuOpen(false);
+    };
     const desktop = window.matchMedia("(min-width: 768px)");
     const onResize = () => desktop.matches && setMenuOpen(false);
     window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointerDown);
     desktop.addEventListener("change", onResize);
     return () => {
       window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointerDown);
       desktop.removeEventListener("change", onResize);
     };
   }, [menuOpen]);

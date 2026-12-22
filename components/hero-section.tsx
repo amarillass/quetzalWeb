@@ -10,6 +10,7 @@ function Particle() {
   
   useEffect(() => {
     if (!ref.current) return;
+    let timer: ReturnType<typeof setTimeout>;
     const animateParticle = () => {
       if (!ref.current) return;
       const x = Math.random() * window.innerWidth;
@@ -17,13 +18,14 @@ function Particle() {
       const duration = 5000 + Math.random() * 5000;
       ref.current.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       ref.current.style.transition = `transform ${duration}ms linear`;
-      setTimeout(animateParticle, duration);
+      timer = setTimeout(animateParticle, duration);
     };
     // Set initial random position
     ref.current.style.left = `${Math.random() * 100}vw`;
     ref.current.style.top = `${Math.random() * 100}vh`;
 
     animateParticle();
+    return () => clearTimeout(timer);
   }, []);
   
   return (
@@ -64,7 +66,8 @@ export function HeroSection() {
   const { scrollY } = useScroll();
   const progress = (scrolled: number) => {
     const height = sectionRef.current?.offsetHeight || 1;
-    return Math.min(scrolled / height, 1);
+    const overflow = typeof window === "undefined" ? 0 : Math.max(height - window.innerHeight, 0);
+    return Math.min(Math.max(scrolled - overflow, 0) / (height - overflow || 1), 1);
   };
   const y = useTransform(scrollY, (v) => progress(v) * -150);
   const opacity = useTransform(scrollY, (v) => Math.max(1 - progress(v) * 2, 0));
@@ -96,7 +99,7 @@ export function HeroSection() {
   }, [hasMouse, cursorX, cursorY]);
 
   return (
-    <section ref={sectionRef} id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-dark text-light">
+    <section ref={sectionRef} id="hero" className="relative min-h-svh pt-28 pb-24 flex items-center justify-center overflow-hidden bg-dark text-light">
       <div className="absolute inset-0 z-0">
         {Array.from({ length: particleCount }).map((_, i) => (
           <Particle key={i} />
@@ -128,7 +131,7 @@ export function HeroSection() {
         </motion.div>
         
         <motion.h1
-          className="text-5xl md:text-7xl font-extrabold mb-6 font-heading"
+          className="text-[clamp(2.5rem,13vw,3rem)] leading-none md:text-7xl font-extrabold mb-6 font-heading"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
